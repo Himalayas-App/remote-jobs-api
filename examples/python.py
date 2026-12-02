@@ -51,7 +51,7 @@ def browse_jobs(limit: int = 20, cursor: Optional[str] = None) -> dict:
 def search_jobs(**filters) -> dict:
     """Search remote jobs.
 
-    Accepted filters: q, country (one per request), worldwide, exclude_worldwide,
+    Accepted filters: q, country (one per request), worldwide, exclude_worldwide, ai_training,
     seniority, employment_type, company, timezone, sort, page.
     To page, increase `page` until a page returns no jobs; dedupe on `guid`.
     """

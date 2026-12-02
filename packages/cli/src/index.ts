@@ -17,6 +17,7 @@ Search options
   -c, --country <code>       Jobs open to people in a country (e.g. BR, "United Kingdom")
       --country-only         With --country: leave out jobs open worldwide
   -w, --worldwide            Only jobs open worldwide
+      --hide-ai-training     Leave out AI training roles (data annotation, AI tutoring, model evaluation)
   -s, --seniority <list>     Entry-level, Mid-level, Senior, Manager, Director, Executive
   -t, --type <list>          Full Time, Part Time, Contractor, Temporary, Intern, Volunteer
       --company <slug>       One company's jobs
@@ -71,6 +72,7 @@ async function main(argv: string[]): Promise<number> {
       country: { type: 'string', short: 'c' },
       'country-only': { type: 'boolean' },
       worldwide: { type: 'boolean', short: 'w' },
+      'hide-ai-training': { type: 'boolean' },
       seniority: { type: 'string', short: 's' },
       type: { type: 'string', short: 't' },
       company: { type: 'string' },
@@ -95,6 +97,7 @@ async function main(argv: string[]): Promise<number> {
       country: values.country,
       excludeWorldwide: values['country-only'],
       worldwide: values.worldwide,
+      hideAiTraining: values['hide-ai-training'],
       seniority: values.seniority?.split(',').map((s) => s.trim()) as SearchParams['seniority'],
       employmentType: values.type?.split(',').map((s) => s.trim()) as SearchParams['employmentType'],
       company: values.company,
