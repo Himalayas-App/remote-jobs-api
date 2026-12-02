@@ -4,7 +4,7 @@
  * OpenAPI: https://himalayas.app/docs/openapi.json
  */
 
-export const VERSION = '0.1.2';
+export const VERSION = '0.1.3';
 
 export type EmploymentType =
   | 'Full Time'
