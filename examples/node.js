@@ -32,7 +32,7 @@ async function browseJobs({ limit = 20, cursor } = {}) {
 
 /**
  * Search remote jobs.
- * Filters: q, country (one per request), worldwide, exclude_worldwide,
+ * Filters: q, country (one per request), worldwide, exclude_worldwide, ai_training,
  * seniority, employment_type, company, timezone, sort, page.
  * To page, increase `page` until a page returns no jobs; dedupe on `guid`.
  */

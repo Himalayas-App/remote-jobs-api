@@ -17,6 +17,9 @@ const { jobs, totalCount } = await himalayas.search({ q: 'React', country: 'BR' 
 // Only jobs restricted to the UK, senior level, newest first
 await himalayas.search({ q: 'designer', country: 'GB', excludeWorldwide: true, seniority: 'Senior', sort: 'recent' });
 
+// Leave out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work
+await himalayas.search({ q: 'writer', hideAiTraining: true });
+
 // Walk the whole feed (follows nextCursor for you)
 for await (const job of himalayas.browseAll({ limit: 20 })) {
   console.log(job.title, job.companyName);

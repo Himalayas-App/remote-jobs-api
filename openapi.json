@@ -178,6 +178,16 @@
             }
           },
           {
+            "name": "ai_training",
+            "in": "query",
+            "description": "Set to `hide` to leave out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["hide"]
+            }
+          },
+          {
             "name": "seniority",
             "in": "query",
             "description": "Comma-separated seniority filters. Valid values are Entry-level, Mid-level, Senior, Manager, Director, and Executive.",

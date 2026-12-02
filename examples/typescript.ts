@@ -98,6 +98,8 @@ export interface SearchFilters {
   country?: string;
   worldwide?: boolean;
   exclude_worldwide?: boolean;
+  /** 'hide' leaves out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work. */
+  ai_training?: 'hide';
   /** Comma-separate for multiple, e.g. 'Mid-level,Senior'. */
   seniority?: string;
   employment_type?: string;

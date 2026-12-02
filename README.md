@@ -126,6 +126,7 @@ Use this when you want filtered results without crawling the full feed locally.
 | `country` | string | `US`, `united-states`, `United States` | One country: ISO alpha-2, name or slug |
 | `worldwide` | boolean | `true` | Limit to worldwide-friendly jobs |
 | `exclude_worldwide` | boolean | `true` | Exclude worldwide matches when filtering by country |
+| `ai_training` | enum | `hide` | Set to `hide` to leave out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work. |
 | `seniority` | string | `Senior`, `Mid-level,Senior` | `Entry-level`, `Mid-level`, `Senior`, `Manager`, `Director`, `Executive` |
 | `employment_type` | string | `Full Time` | `Full Time`, `Part Time`, `Contractor`, `Temporary`, `Intern`, `Volunteer`, `Other` |
 | `company` | string | `linear`, `linear,vercel` | Canonical company slugs; use `companySlug` from a response |

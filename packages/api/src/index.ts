@@ -79,6 +79,8 @@ export interface SearchParams {
   worldwide?: boolean;
   /** With country: leave out jobs open worldwide. */
   excludeWorldwide?: boolean;
+  /** Leave out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work. */
+  hideAiTraining?: boolean;
   seniority?: Seniority | Seniority[];
   employmentType?: EmploymentType | EmploymentType[];
   /** Company slug(s). */
@@ -156,6 +158,7 @@ export class Himalayas {
       country: params.country,
       worldwide: params.worldwide,
       exclude_worldwide: params.excludeWorldwide,
+      ai_training: params.hideAiTraining ? 'hide' : undefined,
       seniority: list(params.seniority),
       employment_type: list(params.employmentType),
       company: list(params.company),
