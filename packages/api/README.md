@@ -31,7 +31,26 @@ const result = await himalayas.getJob('https://himalayas.app/companies/stripe/jo
 if (result.status === 'open') console.log(result.job.applicationLink);
 ```
 
-Search includes AI training roles by default. In 0.1.3 and later, use `himalayas.search({ q: 'writer', hideAiTraining: true })` to leave them out. If you use 0.1.2, use the [public search API](https://himalayas.app/jobs/api/search?q=writer&ai_training=hide) or call the hosted MCP tool `search_jobs` with `hide_ai_training: true`.
+## Search options
+
+Pass these options to `himalayas.search()`:
+
+| Option             | Example                   | Meaning                                                         |
+| ------------------ | ------------------------- | --------------------------------------------------------------- |
+| `q`                | `'React'`                 | Search by keyword                                               |
+| `country`          | `'BR'`                    | Jobs open to people in one country; includes worldwide jobs     |
+| `excludeWorldwide` | `true`                    | With `country`, leave out worldwide jobs                        |
+| `worldwide`        | `true`                    | Only jobs open worldwide                                        |
+| `seniority`        | `['Mid-level', 'Senior']` | One seniority level or an array                                 |
+| `employmentType`   | `'Full Time'`             | One employment type or an array                                 |
+| `company`          | `['linear', 'vercel']`    | One company slug or an array; use `companySlug` from a response |
+| `timezone`         | `'UTC-5'`                 | Filter by timezone restriction                                  |
+| `hideAiTraining`   | `true`                    | Leave out jobs classified as AI training; included by default   |
+| `sort`             | `'recent'`                | Sort order; defaults to `'relevant'`                            |
+| `page`             | `2`                       | Results page, starting at 1                                     |
+
+`hideAiTraining` requires 0.1.3 or later. On earlier versions, call the search API directly with `ai_training=hide`.
+See the [search reference](https://himalayas.app/docs/remote-jobs-api#search-jobs-with-filters) for accepted values and pagination details.
 
 ## API key
 

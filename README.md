@@ -74,6 +74,8 @@ The client methods, including `browseAll`, throw `HimalayasError` with `status` 
 
 The CLI reads `HIMALAYAS_API_KEY`. Use `--country-only` to exclude worldwide matches, `himalayas job <url>` to check a listing, or `himalayas mcp [client]` for setup.
 
+See the [TypeScript search options](packages/api/README.md#search-options) and [CLI search options](packages/cli/README.md#search-options) for parameter names, defaults and version requirements.
+
 ## Endpoints
 
 Base URL: `https://himalayas.app`
@@ -126,7 +128,7 @@ Use this when you want filtered results without crawling the full feed locally.
 | `country` | string | `US`, `united-states`, `United States` | One country: ISO alpha-2, name or slug |
 | `worldwide` | boolean | `true` | Limit to worldwide-friendly jobs |
 | `exclude_worldwide` | boolean | `true` | Exclude worldwide matches when filtering by country |
-| `ai_training` | enum | `hide` | Set to `hide` to leave out jobs classified as AI training, such as data annotation, AI tutoring, model evaluation and RLHF. Omit to include them. |
+| `ai_training` | enum | `hide` | Leave out jobs classified as AI training; included by default |
 | `seniority` | string | `Senior`, `Mid-level,Senior` | `Entry-level`, `Mid-level`, `Senior`, `Manager`, `Director`, `Executive` |
 | `employment_type` | string | `Full Time` | `Full Time`, `Part Time`, `Contractor`, `Temporary`, `Intern`, `Volunteer`, `Other` |
 | `company` | string | `linear`, `linear,vercel` | Canonical company slugs; use `companySlug` from a response |
@@ -457,7 +459,7 @@ Keyed accounts get 60 requests per minute and 10,000 per UTC day. Keyless caller
 
 ### What can I filter on?
 
-Keyword, candidate country, worldwide availability, seniority, employment type, company and timezone. Sorting includes salary. The single-job check returns `410` for closed listings.
+Keyword, candidate country, worldwide availability, seniority, employment type, company, timezone and AI training classification. Sorting includes salary. The single-job check returns `410` for closed listings.
 
 ### Can I call the API directly from browser JavaScript?
 

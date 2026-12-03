@@ -17,7 +17,7 @@ A local stdio bridge to the hosted [Himalayas MCP server](https://himalayas.app/
 }
 ```
 
-The 0.1.2 bridge on npm forwards search filters to the hosted server. To leave out AI training roles, call `search_jobs` with `{"keyword": "product designer", "hide_ai_training": true}`. Omit the flag or set it to `false` to include them.
+The hosted server defines the available tools and search options. See the [job search reference](https://himalayas.app/docs/remote-jobs-mcp#how-do-i-search-for-remote-jobs) for filters and parameter names.
 
 Public tools work straight away. The first time you use a tool that needs a Himalayas account, a browser window opens to sign in. Needs Node.js 20.18.1 or later.
 
