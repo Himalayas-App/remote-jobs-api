@@ -17,9 +17,6 @@ const { jobs, totalCount } = await himalayas.search({ q: 'React', country: 'BR' 
 // Only jobs restricted to the UK, senior level, newest first
 await himalayas.search({ q: 'designer', country: 'GB', excludeWorldwide: true, seniority: 'Senior', sort: 'recent' });
 
-// Leave out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work
-await himalayas.search({ q: 'writer', hideAiTraining: true });
-
 // Walk the whole feed (follows nextCursor for you)
 for await (const job of himalayas.browseAll({ limit: 20 })) {
   console.log(job.title, job.companyName);
@@ -33,6 +30,8 @@ const next = page.nextCursor ? await himalayas.browse({ limit: 20, cursor: page.
 const result = await himalayas.getJob('https://himalayas.app/companies/stripe/jobs/senior-software-engineer');
 if (result.status === 'open') console.log(result.job.applicationLink);
 ```
+
+Search includes AI training roles by default. In 0.1.3 and later, use `himalayas.search({ q: 'writer', hideAiTraining: true })` to leave them out. If you use 0.1.2, use the [public search API](https://himalayas.app/jobs/api/search?q=writer&ai_training=hide) or call the hosted MCP tool `search_jobs` with `hide_ai_training: true`.
 
 ## API key
 
