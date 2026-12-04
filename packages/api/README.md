@@ -17,9 +17,6 @@ const { jobs, totalCount } = await himalayas.search({ q: 'React', country: 'BR' 
 // Only jobs restricted to the UK, senior level, newest first
 await himalayas.search({ q: 'designer', country: 'GB', excludeWorldwide: true, seniority: 'Senior', sort: 'recent' });
 
-// Leave out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work
-await himalayas.search({ q: 'writer', hideAiTraining: true });
-
 // Walk the whole feed (follows nextCursor for you)
 for await (const job of himalayas.browseAll({ limit: 20 })) {
   console.log(job.title, job.companyName);
@@ -33,6 +30,27 @@ const next = page.nextCursor ? await himalayas.browse({ limit: 20, cursor: page.
 const result = await himalayas.getJob('https://himalayas.app/companies/stripe/jobs/senior-software-engineer');
 if (result.status === 'open') console.log(result.job.applicationLink);
 ```
+
+## Search options
+
+Pass these options to `himalayas.search()`:
+
+| Option             | Example                   | Meaning                                                         |
+| ------------------ | ------------------------- | --------------------------------------------------------------- |
+| `q`                | `'React'`                 | Search by keyword                                               |
+| `country`          | `'BR'`                    | Jobs open to people in one country; includes worldwide jobs     |
+| `excludeWorldwide` | `true`                    | With `country`, leave out worldwide jobs                        |
+| `worldwide`        | `true`                    | Only jobs open worldwide                                        |
+| `seniority`        | `['Mid-level', 'Senior']` | One seniority level or an array                                 |
+| `employmentType`   | `'Full Time'`             | One employment type or an array                                 |
+| `company`          | `['linear', 'vercel']`    | One company slug or an array; use `companySlug` from a response |
+| `timezone`         | `'UTC-5'`                 | Filter by timezone restriction                                  |
+| `hideAiTraining`   | `true`                    | Leave out jobs classified as AI training; included by default   |
+| `sort`             | `'recent'`                | Sort order; defaults to `'relevant'`                            |
+| `page`             | `2`                       | Results page, starting at 1                                     |
+
+`hideAiTraining` requires 0.1.3 or later. On earlier versions, call the search API directly with `ai_training=hide`.
+See the [search reference](https://himalayas.app/docs/remote-jobs-api#search-jobs-with-filters) for accepted values and pagination details.
 
 ## API key
 

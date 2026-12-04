@@ -17,6 +17,8 @@ A local stdio bridge to the hosted [Himalayas MCP server](https://himalayas.app/
 }
 ```
 
+The hosted server defines the available tools and search options. See the [job search reference](https://himalayas.app/docs/remote-jobs-mcp#how-do-i-search-for-remote-jobs) for filters and parameter names.
+
 Public tools work straight away. The first time you use a tool that needs a Himalayas account, a browser window opens to sign in. Needs Node.js 20.18.1 or later.
 
 Under the hood this runs [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) against the Himalayas server. Set `HIMALAYAS_MCP_URL` to point it elsewhere.
