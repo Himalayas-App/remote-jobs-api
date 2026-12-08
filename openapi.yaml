@@ -150,7 +150,7 @@ paths:
         in: query
         description: "Comma-separated lowercase ISO 639-1 language codes, up to 10,
           e.g. `de,fr`. Returns jobs that require or prefer any of these languages,
-          or whose ad is written in one of them. Unrecognised codes are ignored."
+          or whose ad is written in one of them. Entries that are not two- or three-letter codes, like `german`, are ignored."
         required: false
         schema:
           type: string

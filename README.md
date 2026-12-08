@@ -129,7 +129,7 @@ Use this when you want filtered results without crawling the full feed locally.
 | `worldwide` | boolean | `true` | Limit to worldwide-friendly jobs |
 | `exclude_worldwide` | boolean | `true` | Exclude worldwide matches when filtering by country |
 | `ai_training` | enum | `hide` | Leave out jobs classified as AI training; included by default |
-| `languages` | string | `de`, `de,fr` | Lowercase ISO 639-1 codes, up to 10. Jobs that require or prefer any of them, or whose ad is written in one. Unrecognised codes are ignored |
+| `languages` | string | `de`, `de,fr` | Lowercase ISO 639-1 codes, up to 10. Jobs that require or prefer any of them, or whose ad is written in one. Entries that are not two- or three-letter codes, like `german`, are ignored |
 | `seniority` | string | `Senior`, `Mid-level,Senior` | `Entry-level`, `Mid-level`, `Senior`, `Manager`, `Director`, `Executive` |
 | `employment_type` | string | `Full Time` | `Full Time`, `Part Time`, `Contractor`, `Temporary`, `Intern`, `Volunteer`, `Other` |
 | `company` | string | `linear`, `linear,vercel` | Canonical company slugs; use `companySlug` from a response |
