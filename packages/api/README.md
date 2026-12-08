@@ -46,10 +46,13 @@ Pass these options to `himalayas.search()`:
 | `company`          | `['linear', 'vercel']`    | One company slug or an array; use `companySlug` from a response |
 | `timezone`         | `'UTC-5'`                 | Filter by timezone restriction                                  |
 | `hideAiTraining`   | `true`                    | Leave out jobs classified as AI training; included by default   |
+| `languages`        | `['de', 'fr']`            | Language codes; jobs that require or prefer one, or are written in one |
 | `sort`             | `'recent'`                | Sort order; defaults to `'relevant'`                            |
 | `page`             | `2`                       | Results page, starting at 1                                     |
 
 `hideAiTraining` requires 0.1.3 or later. On earlier versions, call the search API directly with `ai_training=hide`.
+
+`languages` takes lowercase ISO 639-1 codes, up to 10. It requires 0.1.4 or later. On earlier versions, call the search API directly with `languages=de,fr`.
 See the [search reference](https://himalayas.app/docs/remote-jobs-api#search-jobs-with-filters) for accepted values and pagination details.
 
 ## API key

@@ -30,7 +30,7 @@ function browse_jobs(int $limit = 20, ?string $cursor = null): array
 
 /**
  * Search remote jobs.
- * Filters: q, country (one per request), worldwide, exclude_worldwide, ai_training,
+ * Filters: q, country (one per request), worldwide, exclude_worldwide, ai_training, languages,
  * seniority, employment_type, company, timezone, sort, page.
  * To page, increase page until a page returns no jobs; dedupe on guid.
  */

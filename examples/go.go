@@ -84,7 +84,7 @@ func BrowseJobs(limit int, cursor string) (*JobsResponse, error) {
 }
 
 // SearchJobs searches remote jobs. Supported filters: q, country (one per
-// request), worldwide, exclude_worldwide, ai_training, seniority,
+// request), worldwide, exclude_worldwide, ai_training, languages, seniority,
 // employment_type, company, timezone, sort, page. To page, increase page until
 // a page returns no jobs; dedupe on GUID.
 func SearchJobs(filters url.Values) (*JobsResponse, error) {
