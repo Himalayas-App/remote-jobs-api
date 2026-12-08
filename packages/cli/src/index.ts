@@ -100,10 +100,7 @@ async function main(argv: string[]): Promise<number> {
       excludeWorldwide: values['country-only'],
       worldwide: values.worldwide,
       hideAiTraining: values['hide-ai-training'],
-      languages: values.languages
-        ?.split(',')
-        .map((s) => s.trim().toLowerCase())
-        .filter(Boolean),
+      languages: values.languages,
       seniority: values.seniority?.split(',').map((s) => s.trim()) as SearchParams['seniority'],
       employmentType: values.type?.split(',').map((s) => s.trim()) as SearchParams['employmentType'],
       company: values.company,

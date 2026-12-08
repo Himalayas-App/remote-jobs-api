@@ -46,7 +46,7 @@ Pass these options to `himalayas.search()`:
 | `company`          | `['linear', 'vercel']`    | One company slug or an array; use `companySlug` from a response |
 | `timezone`         | `'UTC-5'`                 | Filter by timezone restriction                                  |
 | `hideAiTraining`   | `true`                    | Leave out jobs classified as AI training; included by default   |
-| `languages`        | `['de', 'fr']`            | Language codes; jobs that require or prefer one, or are written in one |
+| `languages`        | `['de', 'fr']`            | One language code or an array; jobs that require or prefer one, or are written in one |
 | `sort`             | `'recent'`                | Sort order; defaults to `'relevant'`                            |
 | `page`             | `2`                       | Results page, starting at 1                                     |
 
