@@ -129,6 +129,7 @@ Use this when you want filtered results without crawling the full feed locally.
 | `worldwide` | boolean | `true` | Limit to worldwide-friendly jobs |
 | `exclude_worldwide` | boolean | `true` | Exclude worldwide matches when filtering by country |
 | `ai_training` | enum | `hide` | Leave out jobs classified as AI training; included by default |
+| `languages` | string | `de`, `de,fr` | Lowercase ISO 639-1 codes, up to 10. Jobs that require or prefer any of them, or whose ad is written in one. Entries that are not two- or three-letter codes, like `german`, are ignored |
 | `seniority` | string | `Senior`, `Mid-level,Senior` | `Entry-level`, `Mid-level`, `Senior`, `Manager`, `Director`, `Executive` |
 | `employment_type` | string | `Full Time` | `Full Time`, `Part Time`, `Contractor`, `Temporary`, `Intern`, `Volunteer`, `Other` |
 | `company` | string | `linear`, `linear,vercel` | Canonical company slugs; use `companySlug` from a response |
@@ -136,7 +137,7 @@ Use this when you want filtered results without crawling the full feed locally.
 | `sort` | enum | `recent` | `relevant` (default), `recent`, `salaryAsc`, `salaryDesc`, `nameAToZ`, `nameZToA`, `jobs` |
 | `page` | integer | `2` | 1-based page number |
 
-Comma-separate values for multiple `seniority`, `employment_type`, or `company` values. For multiple countries, search once per country; `country=BR,AR` returns `400`.
+Comma-separate values for multiple `seniority`, `employment_type`, `company` or `languages` values. For multiple countries, search once per country; `country=BR,AR` returns `400`.
 
 ```bash
 # Keyword search
@@ -147,6 +148,9 @@ curl 'https://himalayas.app/jobs/api/search?country=US&seniority=Senior&sort=rec
 
 # Full-time roles at a specific company
 curl 'https://himalayas.app/jobs/api/search?company=linear&employment_type=Full%20Time'
+
+# Customer support jobs for German or French speakers
+curl 'https://himalayas.app/jobs/api/search?q=customer%20support&languages=de,fr'
 
 # Highest-paying Python jobs, page 2
 curl 'https://himalayas.app/jobs/api/search?q=python&sort=salaryDesc&page=2'
@@ -459,7 +463,7 @@ Keyed accounts get 60 requests per minute and 10,000 per UTC day. Keyless caller
 
 ### What can I filter on?
 
-Keyword, candidate country, worldwide availability, seniority, employment type, company, timezone and AI training classification. Sorting includes salary. The single-job check returns `410` for closed listings.
+Keyword, candidate country, worldwide availability, seniority, employment type, company, timezone, AI training classification and language. Sorting includes salary. The single-job check returns `410` for closed listings.
 
 ### Can I call the API directly from browser JavaScript?
 

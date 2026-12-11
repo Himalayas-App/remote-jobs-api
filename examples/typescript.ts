@@ -100,6 +100,8 @@ export interface SearchFilters {
   exclude_worldwide?: boolean;
   /** 'hide' leaves out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work. */
   ai_training?: 'hide';
+  /** Comma-separated ISO 639-1 codes, e.g. 'de,fr'. Jobs that require or prefer any of them, or are written in one. */
+  languages?: string;
   /** Comma-separate for multiple, e.g. 'Mid-level,Senior'. */
   seniority?: string;
   employment_type?: string;

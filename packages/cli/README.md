@@ -29,12 +29,14 @@ himalayas search "product designer" --country GB --country-only --seniority Seni
 | `--company <slug>`    | Filter by company slug                                                                                  |
 | `--timezone <offset>` | Filter by timezone restriction, such as `UTC-5`                                                         |
 | `--hide-ai-training`  | Leave out jobs classified as AI training; included by default                                           |
+| `--languages <list>`  | Language codes, such as `de` or `de,fr`: jobs that require or prefer one, or are written in one         |
 | `--sort <order>`      | Sort by `relevant` (default), `recent`, `salaryAsc` or `salaryDesc`                                     |
 | `--page <n>`          | Results page, starting at 1                                                                             |
 | `--limit <n>`         | Show at most this many jobs from the returned page; defaults to 10                                      |
 | `--json`              | Print the full API response as JSON, for piping into `jq`; ignores `--limit`                            |
 
 `--hide-ai-training` requires 0.1.3 or later. On earlier versions, call the search API directly with `ai_training=hide`.
+`--languages` requires 0.1.4 or later. On earlier versions, call the search API directly with `languages=de,fr`.
 Run `himalayas --help` for short flags and accepted values.
 
 ## API key and runtime

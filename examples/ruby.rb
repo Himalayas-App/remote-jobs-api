@@ -23,7 +23,7 @@ def browse_jobs(limit: 20, cursor: nil)
 end
 
 # Search remote jobs.
-# Filters: q, country (one per request), worldwide, exclude_worldwide, ai_training,
+# Filters: q, country (one per request), worldwide, exclude_worldwide, ai_training, languages,
 # seniority, employment_type, company, timezone, sort, page.
 # To page, increase `page` until a page returns no jobs; dedupe on `guid`.
 def search_jobs(**filters)

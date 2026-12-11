@@ -81,6 +81,8 @@ export interface SearchParams {
   excludeWorldwide?: boolean;
   /** Leave out AI training roles: data annotation, AI tutoring, model evaluation and RLHF gig work. */
   hideAiTraining?: boolean;
+  /** Lowercase ISO 639-1 codes, e.g. 'de' or ['de', 'fr'], up to 10. Matches jobs that require or prefer any of them, or are written in one. */
+  languages?: string | string[];
   seniority?: Seniority | Seniority[];
   employmentType?: EmploymentType | EmploymentType[];
   /** Company slug(s). */
@@ -159,6 +161,7 @@ export class Himalayas {
       worldwide: params.worldwide,
       exclude_worldwide: params.excludeWorldwide,
       ai_training: params.hideAiTraining ? 'hide' : undefined,
+      languages: list(params.languages),
       seniority: list(params.seniority),
       employment_type: list(params.employmentType),
       company: list(params.company),
